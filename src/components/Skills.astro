@@ -1,0 +1,145 @@
+---
+import { skillGroups, coursework, certifications } from '../data/skills';
+
+const icons: Record<string, string> = {
+  chip: 'M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9z',
+  code: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  pipeline: 'M5 6a2 2 0 1 0 0-.01M19 18a2 2 0 1 0 0-.01M7 6h6a4 4 0 0 1 4 4v4M5 8v6a4 4 0 0 0 4 4h8',
+  wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z',
+};
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="skills-title" class="section-title" data-reveal>Skills</h2>
+      <p class="section-lede" data-reveal style="--d:80ms">Technical skills, relevant coursework, and certifications.</p>
+    </header>
+
+    <div class="groups">
+      {
+        skillGroups.map((g, i) => (
+          <article class="group glass glass-glow" data-reveal style={`--d:${i * 60}ms`}>
+            <header>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={icons[g.icon]} />
+                </svg>
+              </span>
+              <h3>{g.title}</h3>
+            </header>
+            <ul class="chips">
+              {g.items.map((s) => (
+                <li class="chip">{s}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="extras">
+      <article class="glass glass-glow extra" data-reveal>
+        <h3>Relevant coursework</h3>
+        <ul class="courses">
+          {
+            coursework.map((c) => (
+              <li>
+                <span class="code mono">{c.code}</span>
+                <span>{c.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+      <article class="glass glass-glow extra" data-reveal style="--d:80ms">
+        <h3>Certifications</h3>
+        <ul class="chips">
+          {certifications.map((c) => <li class="chip">{c}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .group {
+    padding: 22px;
+  }
+  .group header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.08);
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
+  }
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+
+  .extras {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .extra {
+    padding: 22px;
+  }
+  .extra h3 {
+    margin-bottom: 16px;
+    font-size: 1.02rem;
+  }
+  .courses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .courses li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 0.95rem;
+  }
+  .code {
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 1000px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .groups,
+    .extras,
+    .courses {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,358 @@
+---
+// Engineering-diagram artwork for projects that don't have photos yet.
+// Every number drawn here comes from the project reports.
+import type { Visual } from '../data/projects';
+
+interface Props {
+  kind: Visual;
+}
+const { kind } = Astro.props;
+
+// RC charging curve: Vc(t) = 5.25(1 - e^(-t/40)), t = 0..20 s
+const rcPoints = Array.from({ length: 41 }, (_, i) => {
+  const t = i / 2;
+  const v = 5.25 * (1 - Math.exp(-t / 40));
+  return `${(50 + t * 16).toFixed(1)},${(210 - v * 72).toFixed(1)}`;
+}).join(' ');
+const thY = 210 - 1.17 * 72; // threshold 1.17 V
+const tCalcX = 50 + 10.1 * 16;
+const tMeasX = 50 + 10.5 * 16;
+
+// Hamming(7,4) parity-check matrix H and received word (bit 6 flipped)
+const H = [
+  [1, 0, 1, 0, 1, 0, 1],
+  [0, 1, 1, 0, 0, 1, 1],
+  [0, 0, 0, 1, 1, 1, 1],
+];
+const received = [0, 1, 1, 0, 0, 0, 1];
+const keys = ['1', '2', '3', 'A', '4', '5', '6', 'B', '7', '8', '9', 'C', '*', '0', '#', 'D'];
+---
+
+<div class="visual" aria-hidden="true">
+  {
+    kind === 'rc' && (
+      <svg viewBox="0 0 400 250">
+        {[0, 0.5, 1, 1.5, 2, 2.5].map((v) => (
+          <line class="grid" x1="50" x2="370" y1={210 - v * 72} y2={210 - v * 72} />
+        ))}
+        {[0, 5, 10, 15, 20].map((t) => (
+          <line class="grid" y1="30" y2="210" x1={50 + t * 16} x2={50 + t * 16} />
+        ))}
+        <line class="axis" x1="50" y1="210" x2="372" y2="210" />
+        <line class="axis" x1="50" y1="210" x2="50" y2="26" />
+        {[0, 1, 2].map((v) => (
+          <text class="tick" x="42" y={214 - v * 72} text-anchor="end">{v}V</text>
+        ))}
+        {[0, 10, 20].map((t) => (
+          <text class="tick" x={50 + t * 16} y="228" text-anchor="middle">{t}s</text>
+        ))}
+
+        <line class="thresh" x1="50" x2="370" y1={thY} y2={thY} />
+        <text class="label accent" x="366" y={thY - 8} text-anchor="end">V_th 1.17 V</text>
+
+        <line class="marker" x1={tCalcX} x2={tCalcX} y1={thY} y2="210" />
+        <line class="marker meas" x1={tMeasX} x2={tMeasX} y1={thY - 14} y2="210" />
+        <text class="label" x={tCalcX - 6} y="200" text-anchor="end">calc 10.1s</text>
+        <text class="label" x={tMeasX + 6} y="200">meas 10.5s</text>
+
+        <polyline class="curve draw" points={rcPoints} pathLength="1" />
+        <circle class="hit" cx={tCalcX} cy={thY} r="4.5" />
+        <text class="title" x="60" y="44">Vc(t) = Vs(1 − e^(−t/τ)),  τ = RC = 40 s</text>
+      </svg>
+    )
+  }
+
+  {
+    kind === 'hamming' && (
+      <svg viewBox="0 0 400 250">
+        <text class="title" x="24" y="34">H · r = syndrome</text>
+        {[1, 2, 3, 4, 5, 6, 7].map((n, c) => (
+          <text class="tick" x={84 + c * 34 + 13} y="62" text-anchor="middle">{n}</text>
+        ))}
+        <rect class="col-hl" x={84 + 5 * 34 - 3} y="68" width="32" height="104" rx="7" />
+        {H.map((row, r) =>
+          row.map((bit, c) => (
+            <g>
+              <rect class:list={['cell', { on: bit === 1 }]} x={84 + c * 34} y={72 + r * 32} width="26" height="26" rx="5" />
+              <text class:list={['bit', { on: bit === 1 }]} x={84 + c * 34 + 13} y={72 + r * 32 + 18} text-anchor="middle">{bit}</text>
+            </g>
+          )),
+        )}
+        <text class="label" x="24" y="90">H</text>
+
+        <text class="label" x="24" y="210">r</text>
+        {received.map((bit, c) => (
+          <g>
+            <rect class:list={['cell', 'recv', { flip: c === 5 }]} x={84 + c * 34} y="192" width="26" height="26" rx="5" />
+            <text class:list={['bit', 'on', { flipt: c === 5 }]} x={84 + c * 34 + 13} y="210" text-anchor="middle">{bit}</text>
+          </g>
+        ))}
+        <text class="label accent" x="352" y="116" text-anchor="middle">110₂</text>
+        <text class="tick" x="352" y="134" text-anchor="middle">= bit 6</text>
+        <path class="arrow" d="M 318 124 L 330 124" />
+      </svg>
+    )
+  }
+
+  {
+    kind === 'lock' && (
+      <svg viewBox="0 0 400 250">
+        <rect class="board" x="34" y="30" width="150" height="190" rx="12" />
+        <rect class="lcd" x="50" y="44" width="118" height="34" rx="5" />
+        <text class="lcd-text" x="58" y="58">ENTER CODE</text>
+        <text class="lcd-text accent" x="58" y="72">* * * *_</text>
+        {keys.map((k, i) => (
+          <g>
+            <rect class:list={['key', { pressed: k === '7' }]} x={52 + (i % 4) * 29} y={92 + Math.floor(i / 4) * 30} width="23" height="24" rx="5" />
+            <text class="key-text" x={52 + (i % 4) * 29 + 11.5} y={92 + Math.floor(i / 4) * 30 + 16.5} text-anchor="middle">{k}</text>
+          </g>
+        ))}
+        <path class="wire" d="M 184 120 C 230 120, 230 150, 262 150" />
+        <path class="wire" d="M 184 136 C 222 136, 226 170, 262 170" />
+        <rect class="board" x="262" y="128" width="96" height="62" rx="10" />
+        <text class="tick" x="310" y="150" text-anchor="middle">SERVO</text>
+        <circle class="hub" cx="310" cy="172" r="7" />
+        <path class="horn draw" d="M 310 172 L 344 160" pathLength="1" />
+        <path class="swing" d="M 344 184 A 36 36 0 0 0 344 160" />
+        <text class="title" x="262" y="62">Arduino · 4×4 keypad</text>
+        <text class="tick" x="262" y="80">scan → validate → actuate</text>
+      </svg>
+    )
+  }
+
+  {
+    kind === 'schema' && (
+      <svg viewBox="0 0 400 250">
+        <path class="fk" d="M 128 74 C 160 74, 160 124, 186 124" />
+        <path class="fk" d="M 128 86 C 150 86, 150 190, 186 190" />
+        <path class="fk" d="M 128 98 C 140 98, 140 182, 186 182" />
+        <path class="fk" d="M 290 132 C 300 132, 300 76, 272 76" />
+        <path class="fk" d="M 128 110 C 220 110, 240 56, 272 56" />
+
+        <g>
+          <rect class="table" x="20" y="38" width="108" height="92" rx="9" />
+          <text class="t-head" x="32" y="58">MEMBER</text>
+          <text class="t-key" x="32" y="78">member_id</text>
+          <text class="t-col" x="32" y="94">email · phone</text>
+          <text class="t-col" x="32" y="110">class_year</text>
+        </g>
+        <g>
+          <rect class="table" x="186" y="104" width="104" height="58" rx="9" />
+          <text class="t-head" x="198" y="124">RSVP</text>
+          <text class="t-key" x="198" y="142">member_id, event_id</text>
+        </g>
+        <g>
+          <rect class="table" x="272" y="30" width="108" height="64" rx="9" />
+          <text class="t-head" x="284" y="50">EVENT</text>
+          <text class="t-key" x="284" y="68">event_id</text>
+          <text class="t-col" x="284" y="84">created_by →</text>
+        </g>
+        <g>
+          <rect class="table" x="186" y="172" width="120" height="58" rx="9" />
+          <text class="t-head" x="198" y="192">DUES</text>
+          <text class="t-key" x="198" y="210">dues_id</text>
+          <text class="t-col" x="198" y="224">owed − paid = status</text>
+        </g>
+        <text class="title" x="20" y="204">BCNF · 4NF</text>
+        <text class="tick" x="20" y="222">4 relations · 5 foreign keys</text>
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    background:
+      radial-gradient(ellipse at 70% 20%, rgba(var(--accent-rgb), 0.1), transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 20px 20px,
+      #080b11;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    max-height: 260px;
+    overflow: visible;
+    font-family: var(--font-mono);
+  }
+
+  .grid {
+    stroke: rgba(255, 255, 255, 0.05);
+  }
+  .axis {
+    stroke: rgba(255, 255, 255, 0.28);
+  }
+  .tick {
+    fill: var(--faint);
+    font-size: 10px;
+  }
+  .label {
+    fill: var(--muted);
+    font-size: 10.5px;
+  }
+  .title {
+    fill: #c9d3dd;
+    font-size: 11.5px;
+  }
+  .accent {
+    fill: var(--accent);
+  }
+
+  /* RC plot */
+  .thresh {
+    stroke: rgba(var(--accent-rgb), 0.55);
+    stroke-dasharray: 4 4;
+  }
+  .marker {
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-dasharray: 2 3;
+  }
+  .marker.meas {
+    stroke: rgba(var(--accent-2-rgb), 0.7);
+  }
+  .curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.6));
+  }
+  .hit {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  /* Hamming */
+  .cell {
+    fill: rgba(255, 255, 255, 0.025);
+    stroke: rgba(255, 255, 255, 0.1);
+  }
+  .cell.on {
+    fill: rgba(var(--accent-rgb), 0.1);
+    stroke: rgba(var(--accent-rgb), 0.35);
+  }
+  .bit {
+    fill: var(--faint);
+    font-size: 12px;
+  }
+  .bit.on {
+    fill: #dfe7ef;
+  }
+  .col-hl {
+    fill: rgba(var(--accent-2-rgb), 0.12);
+    stroke: rgba(var(--accent-2-rgb), 0.6);
+    stroke-dasharray: 3 3;
+  }
+  .cell.recv {
+    fill: rgba(255, 255, 255, 0.04);
+  }
+  .cell.flip {
+    fill: rgba(255, 92, 120, 0.16);
+    stroke: rgba(255, 92, 120, 0.8);
+  }
+  .bit.flipt {
+    fill: #ff8fa3;
+  }
+  .arrow {
+    stroke: var(--faint);
+  }
+
+  /* Lock */
+  .board {
+    fill: rgba(255, 255, 255, 0.03);
+    stroke: rgba(255, 255, 255, 0.14);
+  }
+  .lcd {
+    fill: rgba(var(--accent-rgb), 0.1);
+    stroke: rgba(var(--accent-rgb), 0.45);
+  }
+  .lcd-text {
+    fill: #bfeefa;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+  .key {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.13);
+  }
+  .key.pressed {
+    fill: rgba(var(--accent-rgb), 0.25);
+    stroke: var(--accent);
+  }
+  .key-text {
+    fill: #aeb8c3;
+    font-size: 10px;
+  }
+  .wire {
+    fill: none;
+    stroke: rgba(var(--accent-rgb), 0.45);
+    stroke-width: 1.4;
+  }
+  .hub {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+  .horn {
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .swing {
+    fill: none;
+    stroke: rgba(var(--accent-rgb), 0.4);
+    stroke-dasharray: 2 3;
+  }
+
+  /* Schema */
+  .table {
+    fill: rgba(255, 255, 255, 0.035);
+    stroke: rgba(255, 255, 255, 0.16);
+  }
+  .t-head {
+    fill: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .t-key {
+    fill: #e5ecf3;
+    font-size: 9.5px;
+    text-decoration: underline;
+  }
+  .t-col {
+    fill: var(--faint);
+    font-size: 9.5px;
+  }
+  .fk {
+    fill: none;
+    stroke: rgba(var(--accent-2-rgb), 0.5);
+    stroke-width: 1.2;
+  }
+
+  /* Draw-on when the card is revealed */
+  .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  :global(.js [data-reveal]) .draw {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1600ms var(--ease-in-out) 250ms;
+  }
+  :global(.js [data-reveal].is-in) .draw {
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js [data-reveal]) .draw {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+  }
+</style>

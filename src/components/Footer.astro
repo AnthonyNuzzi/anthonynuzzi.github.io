@@ -1,0 +1,40 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <p>© {year} {profile.name}</p>
+    <p class="built">Designed &amp; built with Astro</p>
+    <a class="top" href="#main">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 36px;
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  p,
+  .top {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--faint);
+  }
+  .top {
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .top:hover {
+      color: var(--accent);
+    }
+  }
+</style>

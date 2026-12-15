@@ -1,0 +1,42 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="projects-title" class="section-title" data-reveal>Projects</h2>
+      <p class="section-lede" data-reveal style="--d:80ms">
+        Hands-on work in circuits and embedded hardware, plus the math and data skills that support it.
+      </p>
+    </header>
+
+    <div class="featured">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+
+    <div class="grid">
+      {rest.map((p, i) => <ProjectCard project={p} delay={(i % 2) * 80} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured {
+    margin-bottom: 22px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

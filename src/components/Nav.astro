@@ -1,0 +1,160 @@
+---
+// Links include the site base so they work from every page (and under a GitHub Pages sub-path).
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const links = [
+  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#experience`, label: 'Experience' },
+  { href: `${base}#projects`, label: 'Projects' },
+  { href: `${base}#skills`, label: 'Skills' },
+];
+const resumeHref = `${base}resume/`;
+const onResume = Astro.url.pathname.replace(/\/$/, '').endsWith('/resume');
+---
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Primary">
+    <a class="logo" href={`${base}#top`} aria-label="Anthony Nuzzi, home">
+      <span class="logo-mark mono">AN</span>
+    </a>
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-nav-link>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="resume-link" href={resumeHref} aria-current={onResume ? 'page' : undefined}>Resume</a>
+    <a class="btn btn-primary nav-cta" href={`${base}#contact`}>Contact</a>
+  </nav>
+</header>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-inline: 14px;
+    pointer-events: none;
+  }
+
+  .nav {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(20, 26, 36, 0.72), rgba(12, 16, 24, 0.6));
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: transform 160ms var(--ease-out);
+  }
+  .logo:active {
+    transform: scale(0.95);
+  }
+  .logo-mark {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .links {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0 6px;
+    list-style: none;
+  }
+  .links a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition:
+      color 200ms ease,
+      background-color 200ms ease;
+  }
+  .links a[aria-current='true'],
+  .resume-link[aria-current='page'] {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      color: var(--text);
+    }
+  }
+
+  /* Resume stays visible on phones, where the section links are hidden */
+  .resume-link {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition:
+      color 200ms ease,
+      background-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .resume-link:hover {
+      color: var(--text);
+    }
+  }
+
+  .nav-cta {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 640px) {
+    .links {
+      display: none;
+    }
+    .nav {
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  // Highlight the nav link for the section currently in view.
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+  const byId = new Map<string, HTMLAnchorElement>();
+  navLinks.forEach((a) => byId.set(a.hash.slice(1), a));
+
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        navLinks.forEach((a) => a.removeAttribute('aria-current'));
+        byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  byId.forEach((_, id) => {
+    const section = document.getElementById(id);
+    if (section) spy.observe(section);
+  });
+</script>

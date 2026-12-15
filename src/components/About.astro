@@ -1,0 +1,97 @@
+---
+import { stats } from '../data/profile';
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="copy">
+      <h2 id="about-title" class="section-title" data-reveal>About</h2>
+      <div class="body" data-reveal style="--d:80ms">
+        <p class="lead">
+          I’m an Electrical &amp; Computer Engineering student at SUNY Oswego who likes building real systems and
+          proving they work.
+        </p>
+        <p>
+          I’m currently an intern at SRC, Inc., a defense research and development company, where I build CI/CD
+          for an electronic warfare simulator used in research: the automated pipelines that test, package, and deliver
+          it. It has given me real experience with how engineering work is built and shipped at a defense company.
+        </p>
+        <p>
+          In my coursework I’ve built analog circuits and checked my calculations against measurements, and programmed
+          microcontrollers in C to read sensors and drive motors. I also spent a summer as a field engineering intern
+          with Turner Construction, and I’ve done seven years of hands-on renovation work, including electrical.
+        </p>
+      </div>
+    </div>
+
+    <ul class="stats" aria-label="At a glance">
+      {
+        stats.map((s, i) => (
+          <li class="stat glass glass-glow" data-reveal style={`--d:${160 + i * 60}ms`}>
+            <span class="value">{s.value}</span>
+            <span class="label">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .body p {
+    margin: 0 0 1em;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .body p:last-child {
+    margin-bottom: 0;
+  }
+  .body .lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 22px;
+    border-radius: var(--radius-sm);
+  }
+  .value {
+    font-size: clamp(2rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, rgb(var(--accent-rgb)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .label {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

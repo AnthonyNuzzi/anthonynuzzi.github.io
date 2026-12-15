@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile, education, resume } from '../data/profile';
+import { jobs, leadership, fullDates } from '../data/experience';
+import { resumeProjects } from '../data/projects';
+import { resumeSkills } from '../data/skills';
+
+interface ResumeEntry {
+  title: string;
+  org?: string;
+  dates: string;
+  points: string[];
+}
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const pdfHref = `${base}${resume.pdf}`;
+const linkedinShort = profile.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const sections: { title: string; entries: ResumeEntry[] }[] = [
+  {
+    title: 'Work Experience',
+    entries: jobs.map((j) => ({
+      title: j.title,
+      org: `${j.org} | ${j.place}${j.remote ? ' (Remote)' : ''}`,
+      dates: fullDates(j),
+      points: j.points,
+    })),
+  },
+  {
+    title: 'Projects',
+    entries: resumeProjects.map((p) => ({ title: p.resume!.title, dates: p.term, points: p.points })),
+  },
+  {
+    title: 'Leadership Experience',
+    entries: leadership.map((l) => ({
+      title: l.resumeTitle ?? l.title,
+      org: l.school ? `${l.org} | ${l.school}, ${l.place}` : l.org.replace(/^IEEE \((.*)\)$/, '$1'),
+      dates: fullDates(l),
+      points: l.points,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`Resume | ${profile.name}`}
+  description={`Resume of ${profile.name}, Electrical & Computer Engineering student at ${profile.school}.`}
+>
+  <section class="section page" id="top" aria-labelledby="resume-title">
+    <div class="container narrow">
+      <header class="page-head">
+        <div>
+          <h1 id="resume-title" class="section-title" data-reveal>Resume</h1>
+          <p class="section-lede" data-reveal style="--d:60ms">Updated {resume.updated}</p>
+        </div>
+        <div class="page-actions" data-reveal style="--d:120ms">
+          <a class="btn btn-primary" href={pdfHref} download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+            Download PDF
+          </a>
+        </div>
+      </header>
+
+      <article class="sheet glass" aria-label={`Resume of ${profile.name}`} data-reveal style="--d:160ms">
+        <header class="r-head">
+          <h2 class="r-name">{profile.name}</h2>
+          <p class="r-contact">
+            <span>{profile.location}</span>
+            <span class="dot" aria-hidden="true">|</span>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <span class="dot" aria-hidden="true">|</span>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">{linkedinShort}</a>
+          </p>
+        </header>
+
+        <section class="r-sec" aria-labelledby="r-summary">
+          <h3 id="r-summary">Summary</h3>
+          <p class="r-summary">{resume.summary}</p>
+        </section>
+
+        <section class="r-sec" aria-labelledby="r-edu">
+          <h3 id="r-edu">Education</h3>
+          <div class="r-entry">
+            <div class="r-row">
+              <p class="r-title">{education.degree}</p>
+              <p class="r-dates">{education.dates}</p>
+            </div>
+            <div class="r-row">
+              <p class="r-org">{education.school} | {education.place}</p>
+              <p class="r-dates">GPA: {education.gpa}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="r-sec" aria-labelledby="r-skills">
+          <h3 id="r-skills">Technical Skills</h3>
+          <dl class="r-skills">
+            {
+              resumeSkills.map((s) => (
+                <div>
+                  <dt>{s.label}:</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        {
+          sections.map((sec) => (
+            <section class="r-sec">
+              <h3>{sec.title}</h3>
+              {sec.entries.map((e) => (
+                <div class="r-entry">
+                  <div class="r-row">
+                    <p class="r-title">{e.title}</p>
+                    {e.dates && <p class="r-dates">{e.dates}</p>}
+                  </div>
+                  {e.org && <p class="r-org">{e.org}</p>}
+                  {e.points.length > 0 && (
+                    <ul class="r-points">
+                      {e.points.map((pt) => (
+                        <li>{pt}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 128px;
+  }
+  .narrow {
+    max-width: 900px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .page-head .section-lede {
+    margin: 0;
+  }
+
+  .sheet {
+    padding: clamp(24px, 5vw, 52px);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .r-head {
+    text-align: center;
+    padding-bottom: 18px;
+  }
+  .r-name {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .r-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .r-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .r-contact a:hover {
+      text-decoration: underline;
+    }
+  }
+  .r-contact .dot {
+    color: var(--faint);
+  }
+  @media screen and (max-width: 560px) {
+    .r-contact {
+      flex-direction: column;
+      align-items: center;
+    }
+    .r-contact .dot {
+      display: none;
+    }
+  }
+
+  .r-sec {
+    margin-top: 22px;
+  }
+  .r-sec h3 {
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .r-summary {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .r-entry + .r-entry {
+    margin-top: 12px;
+  }
+  .r-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+  }
+  .r-row p {
+    margin: 0;
+  }
+  .r-title {
+    font-weight: 650;
+    color: var(--text);
+  }
+  .r-dates {
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+  .r-org {
+    margin: 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .r-points {
+    margin: 4px 0 0;
+    padding-left: 1.2em;
+    color: #c4cdd7;
+  }
+  .r-points li + li {
+    margin-top: 2px;
+  }
+
+  .r-skills {
+    margin: 0;
+  }
+  .r-skills div {
+    margin: 0 0 4px;
+  }
+  .r-skills dt {
+    display: inline;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .r-skills dd {
+    display: inline;
+    margin: 0 0 0 0.3em;
+    color: #c4cdd7;
+  }
+
+  /* ============================================================
+     Print / PDF: a plain, ATS-friendly one-page resume
+     ============================================================ */
+  @media print {
+    .page {
+      padding: 0;
+    }
+    .narrow {
+      max-width: none;
+      padding: 0;
+    }
+    .page-head {
+      display: none;
+    }
+    .sheet {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      font-size: 9.6pt;
+      line-height: 1.24;
+      color: #000;
+    }
+    .sheet::before,
+    .sheet::after {
+      display: none;
+    }
+    .r-head {
+      padding-bottom: 4pt;
+    }
+    .r-name {
+      font-size: 17pt;
+      line-height: 1.1;
+      color: #000;
+    }
+    .r-contact {
+      margin-top: 1pt;
+      align-items: baseline;
+    }
+    .r-contact,
+    .r-contact .dot,
+    .r-contact a {
+      color: #000;
+    }
+    .r-sec {
+      margin-top: 6pt;
+    }
+    .r-sec h3 {
+      margin-bottom: 3pt;
+      padding-bottom: 1pt;
+      border-bottom: 0.75pt solid #000;
+      font-size: 10pt;
+      letter-spacing: 0.04em;
+      color: #000;
+    }
+    .r-summary,
+    .r-title,
+    .r-dates,
+    .r-org,
+    .r-points,
+    .r-skills dt,
+    .r-skills dd {
+      color: #000;
+    }
+    .r-entry + .r-entry {
+      margin-top: 3.5pt;
+    }
+    .r-entry {
+      break-inside: avoid;
+    }
+    .r-points {
+      margin-top: 1pt;
+    }
+    .r-points li + li {
+      margin-top: 0;
+    }
+    .r-skills div {
+      margin-bottom: 1pt;
+    }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    @page {
+      size: letter;
+      margin: 0.45in 0.5in;
+    }
+    html,
+    body {
+      background: #fff !important;
+      color: #000;
+      font-size: 10pt;
+    }
+    .bg,
+    .nav-wrap,
+    .footer,
+    .skip-link {
+      display: none !important;
+    }
+    .js [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>

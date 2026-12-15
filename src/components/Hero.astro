@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import headshot from '../assets/headshot.jpg';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="circuit" data-circuit aria-hidden="true"></canvas>
+
+  <div class="container hero-grid">
+    <div class="intro">
+      <p class="eyebrow enter" style="--i:0">{profile.school} · Class of 2028</p>
+
+      <h1 id="hero-title" class="enter" style="--i:1">
+        {profile.name}
+      </h1>
+
+      <p class="tagline enter" style="--i:2">
+        Electrical &amp; Computer Engineering student interning at <span class="hl">SRC, Inc.</span>, a defense research and development company, on its <span class="hl">electronic-warfare</span> simulator. Seeking <span class="hl">Summer 2027 internships</span> in electrical and computer engineering.
+      </p>
+
+      <div class="actions enter" style="--i:3">
+        <a class="btn btn-primary" href="#projects">
+          View projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost btn-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <aside class="datasheet glass glass-glow enter" style="--i:4" aria-label="Profile">
+      <div class="ds-id">
+        <div class="portrait">
+          <Image src={headshot} alt={`Headshot of ${profile.name}`} width={96} height={96} densities={[1, 2, 3]} loading="eager" fetchpriority="high" />
+        </div>
+        <div>
+          <p class="ds-name">{profile.name}</p>
+          <p class="ds-role">Electrical &amp; Computer Engineering</p>
+        </div>
+      </div>
+
+      <dl class="ds-rows">
+        <div><dt>Currently</dt><dd>Intern at SRC, Inc.</dd></div>
+        <div><dt>Interests</dt><dd>Circuits, embedded systems, defense electronics</dd></div>
+        <div><dt>Education</dt><dd>B.S. ECE, {profile.school} · {profile.grad}</dd></div>
+        <div><dt>Location</dt><dd>{profile.location}</dd></div>
+      </dl>
+
+      <p class="ds-status">
+        <span class="dot" aria-hidden="true"></span>
+        IEEE Student Member
+      </p>
+    </aside>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+    <span class="line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<script>
+  import { initCircuit } from '../scripts/circuit';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-circuit]');
+  if (canvas) initCircuit(canvas);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 96px;
+    overflow: hidden;
+  }
+
+  .circuit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Fade toward the bottom, and dim behind the headline so text stays crisp */
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.35) 30%, #000 62%),
+      linear-gradient(to bottom, #000 70%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.35) 30%, #000 62%),
+      linear-gradient(to bottom, #000 70%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0.3em 0 0.25em;
+    font-size: clamp(3rem, 8.4vw, 6.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+    background: linear-gradient(180deg, #ffffff 30%, #9fb0c3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tagline {
+    max-width: 34ch;
+    margin: 0;
+    font-size: clamp(1.08rem, 1.7vw, 1.28rem);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .hl {
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  /* ---------- Datasheet card ---------- */
+  .datasheet {
+    padding: 24px;
+  }
+
+  .ds-id {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 0 22px;
+  }
+  .portrait {
+    position: relative;
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    padding: 3px;
+    /* thin gradient ring, like a lit bezel */
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-2-rgb), 0.7));
+    box-shadow:
+      0 0 0 6px rgba(var(--accent-rgb), 0.06),
+      0 14px 34px -10px rgba(var(--accent-rgb), 0.55);
+  }
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg);
+  }
+  .ds-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .ds-role {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .ds-rows {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .ds-rows div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+  }
+  .ds-rows dt {
+    font-size: 0.86rem;
+    color: var(--faint);
+  }
+  .ds-rows dd {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+
+  .ds-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: ping 2.4s ease-out infinite;
+  }
+  @keyframes ping {
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
+    }
+  }
+
+  /* ---------- Scroll cue ---------- */
+  .scroll-cue {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 26px;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    color: var(--faint);
+  }
+  .scroll-cue .line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, rgba(var(--accent-rgb), 0.8), transparent);
+    transform-origin: top;
+    animation: cue 2.2s var(--ease-in-out) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: scaleY(0);
+      opacity: 1;
+    }
+    60% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- One-time load entrance (staggered) ---------- */
+  .enter {
+    animation: enter 800ms var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter {
+      animation: fade 500ms ease both;
+    }
+    .dot,
+    .scroll-cue .line {
+      animation: none;
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding-top: 110px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .datasheet {
+      max-width: 460px;
+    }
+    .circuit {
+      opacity: 0.6;
+    }
+    .scroll-cue {
+      display: none;
+    }
+  }
+</style>

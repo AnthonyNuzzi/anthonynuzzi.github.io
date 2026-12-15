@@ -1,0 +1,203 @@
+---
+import { jobs, leadership, shortDates } from '../data/experience';
+---
+
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="exp-title" class="section-title" data-reveal>Experience</h2>
+      <p class="section-lede" data-reveal style="--d:80ms">Internships, work, and leadership.</p>
+    </header>
+
+    <ol class="timeline">
+      {
+        jobs.map((job, i) => (
+          <li class="item" data-reveal style={`--d:${i * 70}ms`}>
+            <span class:list={['node', { live: !job.end }]} aria-hidden="true" />
+            <article class="card glass glass-glow">
+              <header class="card-head">
+                <div>
+                  <h3>{job.title}</h3>
+                  <p class="org">
+                    {job.org} <span class="sep">·</span> <span class="place">{[job.sector, job.place, job.remote && 'Remote'].filter(Boolean).join(' · ')}</span>
+                  </p>
+                </div>
+                <p class="dates">{shortDates(job)}</p>
+              </header>
+              <ul class="points">
+                {job.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <ul class="chips" aria-label="Tools and skills">
+                {job.tags.map((t) => (
+                  <li class="chip">{t}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="sub-title" data-reveal>Leadership</h3>
+    <div class="leadership">
+      {
+        leadership.map((l, i) => (
+          <article class="lead glass glass-glow" data-reveal style={`--d:${i * 70}ms`}>
+            <header class="card-head">
+              <div>
+                <h3>{l.title}</h3>
+                <p class="org">{[l.org, l.school].filter(Boolean).join(' · ')}</p>
+              </div>
+              <p class="dates">{shortDates(l)}</p>
+            </header>
+            {l.points.length > 0 && (
+              <ul class="points">
+                {l.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 34px;
+    list-style: none;
+    display: grid;
+    gap: 18px;
+  }
+  /* Vertical "bus" line */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.08));
+  }
+
+  .item {
+    position: relative;
+  }
+  .node {
+    position: absolute;
+    left: -34px;
+    top: 28px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.7);
+  }
+  .node.live::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.8);
+  }
+
+  .card,
+  .lead {
+    padding: clamp(20px, 3vw, 28px);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .org {
+    margin: 4px 0 0;
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .sep {
+    color: var(--faint);
+  }
+  .place {
+    color: var(--muted);
+  }
+  .dates {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .points {
+    margin: 16px 0 18px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .points li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .lead .points {
+    margin-bottom: 0;
+  }
+
+  .sub-title {
+    margin: 56px 0 18px;
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .leadership {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .leadership {
+      grid-template-columns: 1fr;
+    }
+    .timeline {
+      padding-left: 26px;
+    }
+    .node {
+      left: -26px;
+    }
+    .timeline::before {
+      left: 7px;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+<div class="bg" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="vignette"></div>
+</div>
+
+<style>
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Faint PCB-style grid, strongest near the top of the page */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  /* Slow-drifting colour fields: they give the glass something to refract */
+  .blob {
+    position: absolute;
+    width: 52vmax;
+    height: 52vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.32;
+    will-change: transform;
+    animation: drift 34s ease-in-out infinite alternate;
+  }
+  .b1 {
+    top: -24vmax;
+    left: -18vmax;
+    background: radial-gradient(circle, rgb(var(--accent-2-rgb)) 0%, transparent 65%);
+  }
+  .b2 {
+    top: 10vh;
+    right: -26vmax;
+    background: radial-gradient(circle, rgb(var(--accent-rgb)) 0%, transparent 62%);
+    opacity: 0.22;
+    animation-duration: 41s;
+    animation-delay: -12s;
+  }
+  .b3 {
+    bottom: -30vmax;
+    left: 20vw;
+    background: radial-gradient(circle, #2b6cff 0%, transparent 62%);
+    opacity: 0.2;
+    animation-duration: 47s;
+    animation-delay: -24s;
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  }
+
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob {
+      animation: none;
+    }
+  }
+</style>

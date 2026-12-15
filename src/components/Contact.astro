@@ -1,0 +1,118 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="panel glass glass-glow" data-reveal>
+      <h2 id="contact-title" class="section-title">Get in touch</h2>
+      <p class="section-lede">
+        I’m interested in internship and co-op opportunities in electrical engineering. Email is the best
+        way to reach me.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          Email me
+        </a>
+        <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg>
+          LinkedIn
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+
+      <button class="copy" type="button" data-copy={profile.email}>
+        <span class="copy-text">{profile.email}</span>
+        <span class="copy-state" aria-live="polite">Copy</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(36px, 6vw, 72px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .panel::before {
+    /* subtle colour bloom behind the copy */
+    opacity: 1 !important;
+    background: radial-gradient(600px circle at 50% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%) !important;
+  }
+  .section-lede {
+    margin-inline: auto;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .copy:active {
+    transform: scale(0.97);
+  }
+  .copy-state {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 0.75rem;
+  }
+  .copy[data-copied] .copy-state {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--ok);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .copy:hover {
+      border-color: rgba(var(--accent-rgb), 0.6);
+      color: var(--text);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const state = btn.querySelector('.copy-state');
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.setAttribute('data-copied', '');
+        if (state) state.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          if (state) state.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+      }
+    });
+  });
+</script>
