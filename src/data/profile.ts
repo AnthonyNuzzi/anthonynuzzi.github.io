@@ -7,7 +7,7 @@ export const profile = {
   school: 'SUNY Oswego',
   degree: 'B.S. Electrical & Computer Engineering',
   grad: 'May 2028',
-  location: 'Glenville, NY',
+  location: 'Schenectady, NY',
   email: 'antnuz3@gmail.com',
   linkedin: 'https://www.linkedin.com/in/anthonynuzzi05/',
 };

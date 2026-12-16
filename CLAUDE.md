@@ -51,7 +51,7 @@ npm run build    # production build into dist/
 - Keep the job title accurate: SRC title is "Software Engineering Intern."
 - SRC wording is supervisor-approved. Don't change it, or add detail about the simulator, without telling Anthony it needs re-approval.
 - Audit anything before downloading or installing it. Only install package versions published at least 7 days ago (`.npmrc` enforces `min-release-age=7`). GitHub Actions stay pinned to exact commit hashes.
-- No phone number on the site or resume PDF. City (Glenville, NY) is fine.
+- No phone number on the site or resume PDF. City (Schenectady, NY) is fine.
 
 ## Design notes
 
@@ -72,7 +72,7 @@ npm run build    # production build into dist/
 **Dec 15, 2026**
 - Synced the site to the revised resume, including supervisor-approved SRC wording.
 - Added the `/resume` page, a Resume nav link, and the Word-exported PDF download (no phone number).
-- Location shows Glenville, NY.
+- Location shows Schenectady, NY (changed from Glenville Dec 16; the Nuzzi Properties job stays in Glenville).
 - Added the GitHub Pages deploy workflow (official actions, pinned) and base-path-safe links.
 - Reorganized `src/data/` so each job, project and skill is written once; replaced the starter README; folded the old PLAN.md and AGENTS.md into this file.
 
