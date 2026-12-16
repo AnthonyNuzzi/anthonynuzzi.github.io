@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png, the link-preview card shown when the site is shared
+  (LinkedIn, texts, Slack). Regenerate with headless Edge, see CLAUDE.md.
+  Not part of the website itself.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        background: #06080c;
+        color: #e8edf3;
+        font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse 80% 90% at 70% 50%, #000 30%, transparent 80%);
+      }
+      .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+      .b1 { width: 520px; height: 520px; left: -140px; top: -180px; background: rgba(124, 92, 255, 0.38); }
+      .b2 { width: 560px; height: 560px; right: -160px; bottom: -260px; background: rgba(61, 224, 255, 0.28); }
+      svg.traces { position: absolute; right: 0; top: 0; width: 620px; height: 630px; opacity: 0.55; }
+
+      .card {
+        position: absolute; left: 72px; top: 50%; transform: translateY(-50%);
+        display: flex; align-items: center; gap: 48px;
+      }
+      .portrait {
+        flex: none; width: 236px; height: 236px; border-radius: 50%; padding: 6px;
+        background: linear-gradient(135deg, #3de0ff, #7c5cff);
+        box-shadow: 0 0 0 14px rgba(61, 224, 255, 0.07), 0 30px 70px -20px rgba(61, 224, 255, 0.6);
+      }
+      .portrait img {
+        width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+        border: 5px solid #06080c; display: block;
+      }
+      .school { font-size: 26px; font-weight: 600; color: #3de0ff; }
+      h1 {
+        margin-top: 8px; padding-bottom: 10px; font-size: 92px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em;
+        background: linear-gradient(180deg, #ffffff 30%, #a9b4c2);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .role { margin-top: 18px; font-size: 32px; color: #c4cdd7; }
+      .pill {
+        display: inline-block; margin-top: 30px; padding: 12px 24px; border-radius: 999px;
+        font-size: 24px; font-weight: 600; color: #021219; background: #3de0ff;
+        box-shadow: 0 10px 30px -8px rgba(61, 224, 255, 0.8);
+      }
+      .url {
+        position: absolute; left: 72px; bottom: 40px;
+        font-family: "Cascadia Code", Consolas, monospace; font-size: 22px; color: #8d98a6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="grid"></div>
+    <svg class="traces" viewBox="0 0 620 630" fill="none" stroke="#3de0ff" stroke-width="2">
+      <path d="M620 92H470l-26 26H330" /><circle cx="330" cy="118" r="5" />
+      <path d="M620 196H540l-52 52H420" /><circle cx="420" cy="248" r="5" />
+      <path d="M620 352H500l-26-26H380" /><circle cx="380" cy="326" r="5" />
+      <path d="M620 470H560l-52 52H440" /><circle cx="440" cy="522" r="5" />
+      <path d="M520 0v60l26 26" /><path d="M586 630V560l-26-26" />
+    </svg>
+
+    <div class="card">
+      <div class="portrait"><img src="../src/assets/headshot.jpg" alt="" /></div>
+      <div>
+        <p class="school">SUNY Oswego · Class of 2028</p>
+        <h1>Anthony Nuzzi</h1>
+        <p class="role">Electrical &amp; Computer Engineering</p>
+        <span class="pill">Seeking Summer 2027 internships</span>
+      </div>
+    </div>
+    <p class="url">anthonynuzzi.github.io</p>
+  </body>
+</html>

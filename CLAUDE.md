@@ -33,6 +33,14 @@ npm run build    # production build into dist/
 2. Copy the .docx to the scratchpad (never edit the original), delete the phone number from the copy, and export it to PDF with Word (`Word.Application` COM, `ExportAsFixedFormat`, format 17).
 3. Check the PDF is one page, has no phone number, and has no file paths in its metadata, then copy it to `public/`.
 
+**Link-preview image:** `public/og-image.png` (1200×630) is a screenshot of `tools/og-card.html`. After editing the card, regenerate it:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --window-size=1200,630 --screenshot="public\og-image.png" "file:///C:/Users/antnu/ClaudeProjects/PortfolioWebsite/tools/og-card.html"
+```
+
+**Git:** Anthony runs `git add`, `commit`, `push` and `pull` himself to learn. Give him the commands step by step with a short explanation; don't run them for him.
+
 ## Rules to always follow
 
 - Never use em dashes anywhere in the site's text. En dashes in date ranges are fine (e.g. `Sep 2026 – Present`).
@@ -70,7 +78,7 @@ npm run build    # production build into dist/
 
 ## Next up
 
-- First commit and push: Anthony is running the Git steps himself. Then set Settings → Pages → Source: GitHub Actions and confirm the live site.
+- Site is live (first commit pushed Dec 15). Link-preview card added Dec 15.
 - Add the site URL to the resume PDF header and to LinkedIn (Featured section and contact info).
 - Arduino digital lock photos (Anthony is finding them) to replace the lock diagram.
 - Ask what Anthony personally did on the fridge alarm and matrices projects.
