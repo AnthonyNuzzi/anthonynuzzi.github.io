@@ -131,9 +131,9 @@ const href = (slug: string) => `${base}projects/${slug}/`;
             <section aria-labelledby="h-demo" data-reveal>
               <h2 id="h-demo">Demo</h2>
               <figure class="video glass">
-                {/* #t= shows a frame from the run before playing; only the first part of the file loads until play */}
+                {/* #t=1 starts the video (and its cover frame) at 1 s, past the camera settling; Safari needs a #t to show any cover */}
                 <video
-                  src={`${base}${d.video.src}#t=8`}
+                  src={`${base}${d.video.src}#t=1`}
                   controls
                   muted
                   playsinline
