@@ -1,0 +1,88 @@
+---
+// GitHub Pages serves this for any URL that doesn't exist.
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout title="Page not found | Anthony Nuzzi" description="This page does not exist." noindex>
+  <section class="section nf" aria-labelledby="nf-title">
+    <div class="container inner">
+      <!-- An open circuit: the trace breaks where the page should be -->
+      <svg class="trace" viewBox="0 0 320 60" aria-hidden="true">
+        <path class="wire" d="M8 30 H118 l8 -10" />
+        <path class="wire" d="M194 30 l-8 -10" />
+        <path class="wire" d="M194 30 H312" />
+        <circle class="pad" cx="8" cy="30" r="5" />
+        <circle class="pad" cx="312" cy="30" r="5" />
+        <circle class="end" cx="126" cy="20" r="3" />
+        <circle class="end" cx="186" cy="20" r="3" />
+        <text x="160" y="50" text-anchor="middle">open circuit</text>
+      </svg>
+
+      <p class="code mono" data-reveal>404</p>
+      <h1 id="nf-title" class="section-title" data-reveal style="--d:60ms">Page not found</h1>
+      <p class="section-lede" data-reveal style="--d:120ms">
+        This page doesn’t exist or has moved. Try the home page or the projects.
+      </p>
+      <div class="actions" data-reveal style="--d:180ms">
+        <a class="btn btn-primary" href={base}>Back to home</a>
+        <a class="btn btn-ghost" href={`${base}#projects`}>View projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .trace {
+    width: min(320px, 80vw);
+    margin-bottom: 28px;
+    overflow: visible;
+  }
+  .wire {
+    fill: none;
+    stroke: rgba(var(--accent-rgb), 0.7);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pad {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .end {
+    fill: var(--accent);
+  }
+  .trace text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--faint);
+  }
+  .code {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .section-lede {
+    margin-inline: auto;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

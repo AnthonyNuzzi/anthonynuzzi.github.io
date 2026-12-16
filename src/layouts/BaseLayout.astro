@@ -7,9 +7,10 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean; // keep a page (like the 404) out of search results
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 
 // Absolute URLs for link previews (LinkedIn, texts, Slack need full addresses, not relative paths)
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -26,6 +27,7 @@ const ogImage = new URL(`${base}og-image.png`, Astro.site).href;
     <meta name="theme-color" content="#06080c" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={pageUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Anthony Nuzzi" />
@@ -38,7 +40,9 @@ const ogImage = new URL(`${base}og-image.png`, Astro.site).href;
     <meta property="og:image:alt" content="Anthony Nuzzi, Electrical & Computer Engineering, SUNY Oswego. Seeking Summer 2027 internships." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
     <meta name="generator" content={Astro.generator} />
     <!-- Mark JS as available before first paint so reveal states never flash -->
     <script is:inline>document.documentElement.classList.add('js');</script>
