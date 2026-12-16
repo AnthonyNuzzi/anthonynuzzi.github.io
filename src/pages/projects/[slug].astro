@@ -1,0 +1,502 @@
+---
+// One page per project at /projects/<slug>/, built from src/data/projects.ts.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prev?: Project;
+  next?: Project;
+}
+
+const { project: p, prev, next } = Astro.props;
+const d = p.detail;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const href = (slug: string) => `${base}projects/${slug}/`;
+---
+
+<BaseLayout title={`${p.title} | Anthony Nuzzi`} description={p.summary}>
+  <article class="section page" aria-labelledby="project-title">
+    <div class="container">
+      <a class="back" href={`${base}#projects`} data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+        All projects
+      </a>
+
+      <header class="hero">
+        <div class="intro">
+          <p class="meta" data-reveal style="--d:40ms">
+            <span>{p.course}</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{p.term}</span>
+            {p.team && (
+              <>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>{p.team}</span>
+              </>
+            )}
+          </p>
+          <h1 id="project-title" data-reveal style="--d:80ms">{p.title}</h1>
+          <p class="summary" data-reveal style="--d:120ms">{p.summary}</p>
+          <ul class="chips" aria-label="Technologies" data-reveal style="--d:160ms">
+            {p.tags.map((t) => <li class="chip">{t}</li>)}
+          </ul>
+        </div>
+
+        <div class="media glass" data-reveal style="--d:140ms">
+          {
+            p.image ? (
+              <Image
+                src={p.image.src}
+                alt={p.image.alt}
+                widths={[600, 900, 1200]}
+                sizes="(max-width: 900px) 100vw, 540px"
+                style={`object-position:${p.image.position ?? '50% 50%'}`}
+                loading="eager"
+                fetchpriority="high"
+              />
+            ) : (
+              p.visual && <ProjectVisual kind={p.visual} />
+            )
+          }
+        </div>
+      </header>
+
+      <dl class="facts glass" data-reveal>
+        {
+          d.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+        {
+          p.metric && (
+            <div class="metric">
+              <dt>{p.metric.label}</dt>
+              <dd class="mono">{p.metric.value}</dd>
+            </div>
+          )
+        }
+      </dl>
+
+      <div class="body">
+        <section aria-labelledby="h-problem" data-reveal>
+          <h2 id="h-problem">The problem</h2>
+          <p>{d.problem}</p>
+        </section>
+
+        <section aria-labelledby="h-role" data-reveal>
+          <h2 id="h-role">My role</h2>
+          <p>{d.role}</p>
+        </section>
+
+        <section aria-labelledby="h-design" data-reveal>
+          <h2 id="h-design">How it works</h2>
+          <div class="design">
+            {
+              d.design.map((step, i) => (
+                <div class="step">
+                  <span class="num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          {
+            d.code && (
+              <figure class="code glass">
+                <figcaption>{d.code.caption}</figcaption>
+                <pre class="mono" tabindex="0"><code>{d.code.text}</code></pre>
+              </figure>
+            )
+          }
+        </section>
+
+        {
+          d.gallery && (
+            <section aria-label="Photos" class="gallery" data-reveal>
+              {d.gallery.map((g) => (
+                <figure class="glass">
+                  <Image src={g.src} alt={g.alt} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 380px" loading="lazy" />
+                </figure>
+              ))}
+            </section>
+          )
+        }
+
+        <section aria-labelledby="h-results" data-reveal>
+          <h2 id="h-results">Results</h2>
+          {
+            d.table && (
+              <div class="table-wrap glass" tabindex="0" role="region" aria-label={d.table.caption}>
+                <table>
+                  <caption>{d.table.caption}</caption>
+                  <thead>
+                    <tr>{d.table.head.map((h) => <th scope="col">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {d.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          }
+          <ul class="list">
+            {d.results.map((r) => <li>{r}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="h-learned" data-reveal>
+          <h2 id="h-learned">What I learned</h2>
+          <ul class="list">
+            {d.learned.map((l) => <li>{l}</li>)}
+          </ul>
+        </section>
+
+        {
+          d.next && (
+            <section aria-labelledby="h-next" data-reveal>
+              <h2 id="h-next">What I would improve</h2>
+              <ul class="list">
+                {d.next.map((n) => <li>{n}</li>)}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+
+      <nav class="pager" aria-label="More projects">
+        {
+          prev ? (
+            <a class="glass glass-glow" href={href(prev.slug)}>
+              <span class="dir">Previous project</span>
+              <span class="name">{prev.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="glass glass-glow to-next" href={href(next.slug)}>
+              <span class="dir">Next project</span>
+              <span class="name">{next.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: clamp(110px, 14vw, 150px);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    transition: color 200ms ease;
+  }
+  .back svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back:hover {
+      color: var(--text);
+    }
+    .back:hover svg {
+      transform: translateX(-3px);
+    }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .meta .dot {
+    color: var(--faint);
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .summary {
+    margin: 0 0 22px;
+    max-width: 52ch;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .media {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media :global(.visual svg) {
+    max-height: 340px;
+  }
+
+  /* ---------- At a glance ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    margin: clamp(32px, 5vw, 48px) 0 0;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+  }
+  .facts div {
+    padding: 14px 18px;
+  }
+  .facts dt {
+    font-size: 0.8rem;
+    color: var(--faint);
+  }
+  .facts dt::first-letter {
+    text-transform: uppercase;
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-size: 0.97rem;
+  }
+  .facts .metric dd {
+    color: var(--accent);
+  }
+
+  /* ---------- Body ---------- */
+  .body {
+    max-width: 760px;
+    margin: clamp(48px, 7vw, 80px) auto 0;
+    display: grid;
+    gap: clamp(44px, 6vw, 64px);
+  }
+  /* Lets wide content (code, tables) scroll inside its box instead of widening the page */
+  .body > * {
+    min-width: 0;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+  .body p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .design {
+    display: grid;
+    gap: 22px;
+    margin-top: 6px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+  }
+  .num {
+    padding-top: 3px;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    font-weight: 650;
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--muted);
+  }
+  .list li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.8em;
+    width: 9px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .code {
+    margin: 26px 0 0;
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+  }
+  .code figcaption {
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+  .code pre {
+    margin: 0;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #c9e8f0;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .gallery figure {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+  .gallery :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .table-wrap {
+    margin-bottom: 22px;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    padding: 12px 10px 6px;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+  th,
+  td {
+    padding: 10px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+  }
+  thead th {
+    border-top: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--faint);
+  }
+  tbody th {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  td:last-child {
+    color: var(--accent);
+  }
+
+  /* ---------- Previous / next ---------- */
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 760px;
+    margin: clamp(64px, 9vw, 96px) auto 0;
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 22px;
+    border-radius: var(--radius-sm);
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 200ms ease;
+  }
+  .pager a:active {
+    transform: scale(0.98);
+  }
+  .pager .to-next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .dir {
+    font-size: 0.8rem;
+    color: var(--faint);
+  }
+  .name {
+    font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pager a:hover {
+      border-color: var(--border-strong);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .gallery,
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager .to-next {
+      grid-column: auto;
+      text-align: left;
+    }
+  }
+</style>

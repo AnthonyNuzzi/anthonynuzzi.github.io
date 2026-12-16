@@ -10,7 +10,7 @@ Anthony's personal portfolio site, used for **Summer 2027 internship application
 - `src/data/`: all text content, each fact written once
   - `profile.ts`: name, contact, education, About stats, resume summary
   - `experience.ts`: jobs and leadership (home page Experience and the resume page both read it)
-  - `projects.ts`: every project; ones with `resume` also appear on the resume page
+  - `projects.ts`: every project, including the `detail` text for its own page at `/projects/<slug>/` (built by `src/pages/projects/[slug].astro`); ones with `resume` also appear on the resume page
   - `skills.ts`: website skill groups, resume skill lines, coursework, certifications
 - `src/pages/`: `index.astro` (home) and `resume.astro` (`/resume`)
 - `src/components/`: one file per home page section, plus Nav, Footer, ProjectCard, ProjectVisual
@@ -80,7 +80,7 @@ npm run build    # production build into dist/
 
 - Site is live (first commit pushed Dec 15). Link-preview card added Dec 15.
 - Add the site URL to the resume PDF header and to LinkedIn (Featured section and contact info).
-- Arduino digital lock photos (Anthony is finding them) to replace the lock diagram.
-- Ask what Anthony personally did on the fridge alarm and matrices projects.
+- Project photos (Anthony is finding them): fridge alarm and any others (lock photos added Dec 15). Add to `src/assets/projects/` with EXIF stripped, then set `image` or `detail.gallery` in `projects.ts`.
+- Project pages describe Anthony as working on every stage, with the team size stated (robot 4, database 3, others 2). The lock page only uses resume facts: no report exists.
 - SRC Bamboo bullet stays "Configuring" (present tense) by Anthony's choice; it's upcoming work. Once done, he may switch it to "Configured" (check with his SRC supervisor).
-- Later: project detail pages (Overview, Problem, My Role, Design, Results, What I Learned; make cards clickable and restore the hover lift in ProjectCard.astro), link-preview (Open Graph) image, 404 page, web fonts (audit first).
+- Later: 404 page, web fonts (audit first), optional robot demo video.

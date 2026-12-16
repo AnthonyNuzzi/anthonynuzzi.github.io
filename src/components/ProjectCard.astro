@@ -8,6 +8,8 @@ interface Props {
   delay?: number;
 }
 const { project: p, delay = 0 } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const href = `${base}projects/${p.slug}/`;
 ---
 
 <article class:list={['card glass glass-glow', { featured: p.featured }]} data-reveal style={`--d:${delay}ms`}>
@@ -44,7 +46,8 @@ const { project: p, delay = 0 } = Astro.props;
       }
     </p>
 
-    <h3>{p.title}</h3>
+    <!-- The title link stretches over the whole card, so the card is one big click target -->
+    <h3><a class="card-link" href={href}>{p.title}</a></h3>
     <p class="summary">{p.summary}</p>
 
     {
@@ -69,6 +72,10 @@ const { project: p, delay = 0 } = Astro.props;
           </p>
         )
       }
+      <span class="more" aria-hidden="true">
+        View project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </span>
     </div>
   </div>
 </article>
@@ -78,12 +85,47 @@ const { project: p, delay = 0 } = Astro.props;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: border-color 220ms ease;
+    transition:
+      transform 260ms var(--ease-out),
+      border-color 220ms ease;
   }
-  /* No lift on hover: cards aren't clickable yet. Add it back with project detail pages. */
+  .card:active {
+    transform: scale(0.99);
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  /* Focus ring goes around the whole card instead of just the title */
+  .card-link:focus-visible {
+    outline: none;
+  }
+  .card:has(.card-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 200ms var(--ease-out);
+  }
   @media (hover: hover) and (pointer: fine) {
     .card:hover {
+      transform: translateY(-3px);
       border-color: var(--border-strong);
+    }
+    .card:hover .more svg {
+      transform: translateX(3px);
     }
     .card:hover .media :global(img) {
       transform: scale(1.03);
@@ -224,6 +266,13 @@ const { project: p, delay = 0 } = Astro.props;
     }
     .featured h3 {
       font-size: 1.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .card:active {
+      transform: none;
     }
   }
 </style>
