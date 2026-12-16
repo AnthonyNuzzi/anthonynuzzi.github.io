@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import robotFront from '../assets/projects/robot-front.jpg';
 import robotTop from '../assets/projects/robot-top.jpg';
 import robotSide from '../assets/projects/robot-side.jpg';
+import fridgeCase from '../assets/projects/fridge-case.jpg';
+import fridgeBreadboard from '../assets/projects/fridge-breadboard.jpg';
 import lockGranted from '../assets/projects/lock-granted.jpg';
 import lockDenied from '../assets/projects/lock-denied.jpg';
 import lockInternals from '../assets/projects/lock-internals.jpg';
@@ -202,6 +204,16 @@ export const projects: Project[] = [
         'Lengthen the delay to about 30 s for real use, which needs roughly 595 kΩ of timing resistance (six 100 kΩ resistors in series).',
         'Add a 500 kΩ to 1 MΩ potentiometer so the delay is adjustable by a noticeable amount.',
         'Run it from a battery and add a button to mute the alarm.',
+      ],
+      gallery: [
+        {
+          src: fridgeCase,
+          alt: 'The finished fridge door alarm in its dark gray enclosure, with the indicator LED on the front and a DC power adapter plugged in',
+        },
+        {
+          src: fridgeBreadboard,
+          alt: 'The alarm circuit on a breadboard: transistors, timing capacitors and resistors, the buzzer, and the LED, wired to the 5 V supply',
+        },
       ],
     },
   },

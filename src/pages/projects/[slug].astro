@@ -128,7 +128,12 @@ const href = (slug: string) => `${base}projects/${slug}/`;
 
         {
           d.gallery && (
-            <section aria-label="Photos" class="gallery" data-reveal>
+            <section
+              aria-label="Photos"
+              class="gallery"
+              data-reveal
+              style={`--cols:${d.gallery.map((g) => `${(g.src.width / g.src.height).toFixed(3)}fr`).join(' ')}`}
+            >
               {d.gallery.map((g) => (
                 <figure class="glass">
                   <Image src={g.src} alt={g.alt} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 380px" loading="lazy" />
@@ -390,22 +395,23 @@ const href = (slug: string) => `${base}projects/${slug}/`;
     color: #c9e8f0;
   }
 
+  /* Column widths are proportional to each photo's aspect ratio, so every photo
+     ends up the same height with no cropping */
   .gallery {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: var(--cols);
     gap: 16px;
+    align-items: start;
   }
   .gallery figure {
     margin: 0;
     overflow: hidden;
-    aspect-ratio: 3 / 4;
     padding: 0;
     border-radius: var(--radius-sm);
   }
   .gallery :global(img) {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
 
   .table-wrap {

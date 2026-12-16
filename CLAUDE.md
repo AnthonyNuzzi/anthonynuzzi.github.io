@@ -80,7 +80,7 @@ npm run build    # production build into dist/
 
 - Site is live (first commit pushed Dec 15). Link-preview card added Dec 15.
 - Add the site URL to the resume PDF header and to LinkedIn (Featured section and contact info).
-- Project photos (Anthony is finding them): fridge alarm and any others (lock photos added Dec 15). Add to `src/assets/projects/` with EXIF stripped, then set `image` or `detail.gallery` in `projects.ts`.
+- Project photos: robot, lock, and fridge alarm added Dec 15 (fridge card keeps the RC graph by choice). Others welcome. Add to `src/assets/projects/` with EXIF stripped, then set `image` or `detail.gallery` in `projects.ts`.
 - Project pages describe Anthony as working on every stage, with the team size stated (robot 4, database 3, others 2). The lock page only uses resume facts: no report exists.
 - SRC Bamboo bullet stays "Configuring" (present tense) by Anthony's choice; it's upcoming work. Once done, he may switch it to "Configured" (check with his SRC supervisor).
 - Later: 404 page, web fonts (audit first), optional robot demo video.
