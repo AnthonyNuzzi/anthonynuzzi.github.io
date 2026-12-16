@@ -127,6 +127,28 @@ const href = (slug: string) => `${base}projects/${slug}/`;
         </section>
 
         {
+          d.video && (
+            <section aria-labelledby="h-demo" data-reveal>
+              <h2 id="h-demo">Demo</h2>
+              <figure class="video glass">
+                {/* #t= shows a frame from the run before playing; only the first part of the file loads until play */}
+                <video
+                  src={`${base}${d.video.src}#t=8`}
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label={d.video.label}
+                  width="540"
+                  height="960"
+                />
+                <figcaption>{d.video.caption}</figcaption>
+              </figure>
+            </section>
+          )
+        }
+
+        {
           d.gallery && (
             <section
               aria-label="Photos"
@@ -412,6 +434,29 @@ const href = (slug: string) => `${base}projects/${slug}/`;
   .gallery :global(img) {
     width: 100%;
     height: auto;
+  }
+
+  .video {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+  .video video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(78vh, 720px);
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    background: #000;
+  }
+  .video figcaption {
+    font-size: 0.85rem;
+    color: var(--faint);
   }
 
   .table-wrap {

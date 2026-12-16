@@ -33,6 +33,8 @@ export interface ProjectDetail {
   learned: string[];
   next?: string[];
   gallery?: Photo[];
+  /** A video in public/ (path without a leading slash), played muted with controls */
+  video?: { src: string; label: string; caption: string };
 }
 
 export interface Project {
@@ -84,7 +86,7 @@ export const projects: Project[] = [
       facts: [
         { label: 'Controller', value: 'HCS12 on a Dragon12 board' },
         { label: 'Language', value: 'C' },
-        { label: 'Sensors', value: '3 line sensors, 1 ultrasonic' },
+        { label: 'Sensors', value: '3 line sensors' },
         { label: 'Drive', value: '2 servos under PWM control' },
       ],
       design: [
@@ -120,6 +122,11 @@ export const projects: Project[] = [
         'Use the ultrasonic sensor to detect the road block and the open parking space, so the robot handles any layout on its own.',
         'Make the turns depend on sensor feedback rather than tuned values, so they stay accurate as the battery drains.',
       ],
+      video: {
+        src: 'videos/robot-demo.mp4',
+        label: 'Video of the robot driving the taped track on its own, from the starting box to the parking area',
+        caption: 'A full run of the track with no human input, at normal speed.',
+      },
       gallery: [
         {
           src: robotTop,

@@ -84,4 +84,5 @@ npm run build    # production build into dist/
 - Project pages describe Anthony as working on every stage, with the team size stated (robot 4, database 3, others 2). The lock page only uses resume facts: no report exists.
 - SRC Bamboo bullet stays "Configuring" (present tense) by Anthony's choice; it's upcoming work. Once done, he may switch it to "Configured" (check with his SRC supervisor).
 - Dec 15: added 404 page, sitemap.xml and robots.txt (generated in `src/pages/`), and home-screen icons (edit `tools/app-icon.svg`, then run `node tools/make-icons.mjs`). Lighthouse on the live site: 100 in all four categories, mobile.
-- Later: web fonts (audit first), optional robot demo video.
+- Dec 16: robot demo video added (`public/videos/robot-demo.mp4`, sound removed with `tools/strip-audio.mjs`, which copies the video track without re-encoding). Videos go in `detail.video` in `projects.ts`.
+- Later: web fonts (audit first).
