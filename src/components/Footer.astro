@@ -30,6 +30,12 @@ const year = new Date().getFullYear();
     color: var(--faint);
   }
   .top {
+    /* Padding grows the tap target to 44px without moving the text */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+    margin-inline: -8px;
     transition: color 200ms ease;
   }
   @media (hover: hover) and (pointer: fine) {

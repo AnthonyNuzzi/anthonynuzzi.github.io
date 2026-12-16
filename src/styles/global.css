@@ -7,7 +7,7 @@
   --bg: #06080c;
   --text: #e8edf3;
   --muted: #8d98a6;
-  --faint: #5c6673;
+  --faint: #77828f;
 
   --surface: rgba(255, 255, 255, 0.045);
   --surface-2: rgba(255, 255, 255, 0.075);
@@ -44,6 +44,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor jumps and keyboard focus clear of the fixed nav */
+  scroll-padding-top: 90px;
   -webkit-text-size-adjust: 100%;
 }
 

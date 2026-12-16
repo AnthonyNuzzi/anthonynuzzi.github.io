@@ -82,5 +82,5 @@ npm run build    # production build into dist/
 - Add the site URL to the resume PDF header and to LinkedIn (Featured section and contact info).
 - Arduino digital lock photos (Anthony is finding them) to replace the lock diagram.
 - Ask what Anthony personally did on the fridge alarm and matrices projects.
-- Resume tense: third SRC bullet says "Configuring" while the others are past tense. Fix in Word and `experience.ts` together.
-- Later: project detail pages (Overview, Problem, My Role, Design, Results, What I Learned), link-preview (Open Graph) image, 404 page, web fonts (audit first).
+- SRC Bamboo bullet stays "Configuring" (present tense) by Anthony's choice; it's upcoming work. Once done, he may switch it to "Configured" (check with his SRC supervisor).
+- Later: project detail pages (Overview, Problem, My Role, Design, Results, What I Learned; make cards clickable and restore the hover lift in ProjectCard.astro), link-preview (Open Graph) image, 404 page, web fonts (audit first).
